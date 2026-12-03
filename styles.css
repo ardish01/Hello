@@ -90,37 +90,6 @@ body {
   }
 }
 
-/* Floating Controls */
-.floating-pill {
-  position: fixed;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 999px;
-  border: 2px dashed var(--pink-border);
-  background: rgba(255, 252, 253, 0.92);
-  backdrop-filter: blur(8px);
-  color: var(--pink-deep);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-soft);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.floating-pill:hover {
-  transform: translateY(-2px);
-}
-
-.floating-pill--edit {
-  bottom: 1rem;
-  right: 1rem;
-}
-
 /* Layout & Typography */
 .container {
   width: 100%;
@@ -1144,93 +1113,6 @@ body {
 .lightbox-nav--prev { left: 1rem; top: 50%; transform: translateY(-50%); }
 .lightbox-nav--next { right: 1rem; top: 50%; transform: translateY(-50%); }
 
-/* Photo Drawer */
-.photo-drawer {
-  position: fixed;
-  right: 1rem;
-  bottom: 4rem;
-  z-index: 45;
-  width: min(350px, calc(100vw - 2rem));
-  max-height: calc(100vh - 6rem);
-  overflow-y: auto;
-  background: var(--cream);
-  border: 2px dashed var(--pink-border);
-  border-radius: 18px;
-  padding: 1.2rem;
-  box-shadow: var(--shadow-glow);
-}
-
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.drawer-header h3 {
-  margin: 0;
-  font-family: var(--font-hand);
-  font-size: 1.65rem;
-  color: var(--pink-deep);
-}
-
-.drawer-close {
-  border: 0;
-  background: transparent;
-  font-size: 1.1rem;
-  color: var(--ink-muted);
-  cursor: pointer;
-}
-
-.drawer-note {
-  margin: 0.35rem 0 0.9rem;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-}
-
-.photo-editor-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.photo-editor-item {
-  background: #fff;
-  border: 1px solid var(--pink-border);
-  border-radius: 10px;
-  padding: 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.photo-editor-item span {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--pink-deep);
-}
-
-.photo-editor-item input {
-  font: inherit;
-  font-size: 0.82rem;
-  padding: 0.4rem 0.55rem;
-  border: 1px solid var(--pink-border);
-  border-radius: 6px;
-}
-
-.drawer-export-btn {
-  width: 100%;
-  margin-top: 0.9rem;
-  padding: 0.72rem 1rem;
-  font-size: 0.85rem;
-}
-
-.drawer-status {
-  margin: 0.75rem 0 0;
-  font-size: 0.8rem;
-  color: var(--pink-deep);
-  min-height: 1.2em;
-}
-
 @media (max-width: 820px) {
   .heart-cards-grid,
   .gallery-grid {
@@ -1250,16 +1132,6 @@ body {
   .dashed-card {
     border-radius: 20px;
     padding: 1.45rem 1.15rem;
-  }
-
-  .floating-pill {
-    padding: 0.42rem 0.78rem;
-    font-size: 0.75rem;
-  }
-
-  .floating-pill--edit {
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    right: 0.75rem;
   }
 
   .envelope {

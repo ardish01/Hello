@@ -20,16 +20,6 @@
   <!-- Desktop heart cursor trail -->
   <div id="cursor-trail" aria-hidden="true"></div>
 
-  <!-- Discreet gallery photo uploader trigger -->
-  <button
-    id="gallery-edit-toggle"
-    class="floating-pill floating-pill--edit"
-    type="button"
-    aria-label="Customize gallery photos"
-  >
-    ✎ Add Photos
-  </button>
-
   <!-- Opening Screen -->
   <section id="opening-screen" class="opening-screen" aria-label="Opening surprise">
     <div class="opening-inner">
@@ -418,23 +408,7 @@
     <button id="lightbox-next" class="lightbox-nav lightbox-nav--next" type="button" aria-label="Next">›</button>
   </div>
 
-  <!-- Photo Uploader Drawer -->
-  <aside id="photo-drawer" class="photo-drawer" aria-label="Customize gallery photos" hidden>
-    <div class="drawer-header">
-      <h3>Customize Photos</h3>
-      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close">✕</button>
-    </div>
-    <p class="drawer-note">
-      Replace the kitten or any of the 6 scrapbook photos with your own pictures.
-    </p>
-    <div id="photo-editor-list" class="photo-editor-list"></div>
-    <button id="export-photos-btn" class="btn btn--primary drawer-export-btn" type="button">
-      Download photos.js (for deploy)
-    </button>
-    <p id="drawer-status" class="drawer-status" aria-live="polite"></p>
-  </aside>
-
   <script src="photos.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

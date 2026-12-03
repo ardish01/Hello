@@ -89,12 +89,6 @@
     ambientCanvas: document.getElementById("ambient-canvas"),
     celebrationCanvas: document.getElementById("celebration-canvas"),
     cursorTrail: document.getElementById("cursor-trail"),
-    galleryEditToggle: document.getElementById("gallery-edit-toggle"),
-    photoDrawer: document.getElementById("photo-drawer"),
-    drawerClose: document.getElementById("drawer-close"),
-    photoEditorList: document.getElementById("photo-editor-list"),
-    exportPhotosBtn: document.getElementById("export-photos-btn"),
-    drawerStatus: document.getElementById("drawer-status"),
     lightbox: document.getElementById("lightbox"),
     lightboxImg: document.getElementById("lightbox-img"),
     lightboxCaption: document.getElementById("lightbox-caption"),
@@ -139,15 +133,6 @@
   let hitsTaken = 0;
   let lastHappinessIndex = -1;
   let activeLightboxIndex = 0;
-
-  function saveStoredPhotos() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(photoState));
-      els.drawerStatus.textContent = "Saved to your browser!";
-    } catch {
-      els.drawerStatus.textContent = "Image too large for browser storage—try a smaller photo.";
-    }
-  }
 
   // 1. Opening Screen -> Envelope Animation
   els.openSurpriseBtn.addEventListener("click", () => {
@@ -308,109 +293,6 @@
     });
   }
 
-  function resizeImage(file, maxDim = 900) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.onerror = reject;
-        img.src = reader.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function renderPhotoEditor() {
-    els.photoEditorList.innerHTML = "";
-
-    const heroItem = document.createElement("div");
-    heroItem.className = "photo-editor-item";
-    const heroTitle = document.createElement("span");
-    heroTitle.textContent = "Top Hero Cat Image";
-    const heroFile = document.createElement("input");
-    heroFile.type = "file";
-    heroFile.accept = "image/*";
-    heroFile.addEventListener("change", async () => {
-      const file = heroFile.files && heroFile.files[0];
-      if (!file) return;
-      try {
-        photoState.heroCat = await resizeImage(file, 600);
-        els.heroCatImg.src = photoState.heroCat;
-        saveStoredPhotos();
-      } catch {
-        els.drawerStatus.textContent = "Could not load hero image.";
-      }
-    });
-    heroItem.append(heroTitle, heroFile);
-    els.photoEditorList.appendChild(heroItem);
-
-    const kittenItem = document.createElement("div");
-    kittenItem.className = "photo-editor-item";
-    const kittenTitle = document.createElement("span");
-    kittenTitle.textContent = "Crying Kitten Image";
-    const kittenFile = document.createElement("input");
-    kittenFile.type = "file";
-    kittenFile.accept = "image/*";
-    kittenFile.addEventListener("change", async () => {
-      const file = kittenFile.files && kittenFile.files[0];
-      if (!file) return;
-      try {
-        photoState.kitten = await resizeImage(file, 600);
-        els.kittenImg.src = photoState.kitten;
-        saveStoredPhotos();
-      } catch {
-        els.drawerStatus.textContent = "Could not load kitten image.";
-      }
-    });
-    kittenItem.append(kittenTitle, kittenFile);
-    els.photoEditorList.appendChild(kittenItem);
-
-    photoState.gallery.forEach((photo, index) => {
-      const item = document.createElement("div");
-      item.className = "photo-editor-item";
-
-      const title = document.createElement("span");
-      title.textContent = `Memory ${index + 1}`;
-
-      const captionInput = document.createElement("input");
-      captionInput.type = "text";
-      captionInput.value = photo.caption;
-      captionInput.placeholder = "Caption";
-      captionInput.addEventListener("input", () => {
-        photoState.gallery[index].caption = captionInput.value;
-        renderGallery();
-        saveStoredPhotos();
-      });
-
-      const fileInput = document.createElement("input");
-      fileInput.type = "file";
-      fileInput.accept = "image/*";
-      fileInput.addEventListener("change", async () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        try {
-          photoState.gallery[index].src = await resizeImage(file);
-          renderGallery();
-          saveStoredPhotos();
-        } catch {
-          els.drawerStatus.textContent = "Could not load that image.";
-        }
-      });
-
-      item.append(title, captionInput, fileInput);
-      els.photoEditorList.appendChild(item);
-    });
-  }
-
   function openLightbox(index) {
     const photos = photoState.gallery;
     activeLightboxIndex = (index + photos.length) % photos.length;
@@ -436,27 +318,6 @@
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") openLightbox(activeLightboxIndex - 1);
     if (e.key === "ArrowRight") openLightbox(activeLightboxIndex + 1);
-  });
-
-  els.galleryEditToggle.addEventListener("click", () => {
-    els.photoDrawer.hidden = !els.photoDrawer.hidden;
-  });
-  els.drawerClose.addEventListener("click", () => {
-    els.photoDrawer.hidden = true;
-  });
-
-  els.exportPhotosBtn.addEventListener("click", () => {
-    const content = `// Permanent photos for deployment\nwindow.SAVED_PHOTOS = ${JSON.stringify(photoState, null, 2)};\n`;
-    const blob = new Blob([content], { type: "application/javascript" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "photos.js";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    els.drawerStatus.textContent = "Downloaded photos.js! Replace photos.js in your folder before deploying.";
   });
 
   // 6. "psst... one more thing" Mini Envelope Surprise
@@ -783,6 +644,5 @@
 
   // Init
   renderGallery();
-  renderPhotoEditor();
   startAmbientParticles();
 })();
