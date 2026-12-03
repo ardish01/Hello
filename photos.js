@@ -1,7 +1,7 @@
 // Permanent photos baked in for deployment.
 window.SAVED_PHOTOS = {
   heroCat: "images/hero-photo.jpg",
-  kitten: "images/cat-hitme.jpg",
+  kitten: "images/hero-photo.jpg",
   gallery: [
     {
       src: "images/memory-1.jpg",
