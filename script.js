@@ -18,7 +18,7 @@
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }
 
-  const DEFAULT_KITTEN = "images/hero-photo.jpg";
+  const DEFAULT_KITTEN = "images/hitme-photo.jpg";
   const DEFAULT_HERO_CAT = "images/hero-photo.jpg";
 
   const DEFAULT_GALLERY = [
