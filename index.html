@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Something for You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Ambient floating hearts, flowers, butterflies & sparkles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Celebration heart burst canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+  <!-- Desktop heart cursor trail -->
+  <div id="cursor-trail" aria-hidden="true"></div>
+
+  <!-- Discreet gallery photo uploader trigger -->
+  <button
+    id="gallery-edit-toggle"
+    class="floating-pill floating-pill--edit"
+    type="button"
+    aria-label="Customize gallery photos"
+  >
+    ✎ Add Photos
+  </button>
+
+  <!-- Opening Screen -->
+  <section id="opening-screen" class="opening-screen" aria-label="Opening surprise">
+    <div class="opening-inner">
+      <p class="eyebrow">A Little Something for You</p>
+      <h1 class="opening-title">Hey, My Favorite Person ❤️</h1>
+      <p class="opening-subtitle">
+        I know you're upset with me... but I made something for you.
+      </p>
+
+      <div id="envelope" class="envelope" aria-hidden="true">
+        <div class="envelope-back"></div>
+        <div class="envelope-card-peek">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-heart-glow">
+          <span>❤️</span>
+        </div>
+      </div>
+
+      <button id="open-surprise-btn" class="btn btn--primary btn--hero" type="button">
+        Open Your Little Surprise 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Experience -->
+  <main id="main-content" class="main-content" hidden>
+    <!-- Hero Banner (from reference screenshot) -->
+    <section id="hero-banner" class="section hero-banner" aria-labelledby="hero-apology-heading">
+      <div class="container">
+        <div class="hero-cat-frame">
+          <img
+            id="hero-cat-img"
+            src=""
+            alt="Cute pouting cat saying sorry"
+          />
+        </div>
+
+        <h2 id="hero-apology-heading" class="hero-script-title">
+          <span class="hero-line hero-line--1">i'm really sorry,</span>
+          <span class="hero-line hero-line--2">from the bottom of</span>
+          <span class="hero-line hero-line--3">my heart</span>
+        </h2>
+
+        <p class="hero-apology-sub">
+          I know I messed up badly, and I'm truly sorry. I made this page just to say it right — please scroll down, you deserve to hear this. 🥺
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#apology-section" class="btn-pill btn-pill--peach">
+            read my heart out 💌
+          </a>
+          <a href="#team-section" class="btn-pill btn-pill--lavender">
+            skip to forgiveness 🌷
+          </a>
+        </div>
+
+        <p class="hero-scroll-hint">✿ scroll for my full sorry story ✿</p>
+      </div>
+    </section>
+
+    <!-- Section: Heartfelt Apology -->
+    <section id="apology-section" class="section reveal" aria-labelledby="apology-heading">
+      <div class="container">
+        <article class="love-letter-card dashed-card">
+          <div class="letter-ornament" aria-hidden="true">❦</div>
+          <h2 id="apology-heading" class="letter-salutation">My Love,</h2>
+
+          <div class="letter-copy">
+            <p>
+              I know things aren't okay right now, and I know I might have hurt you or made you upset. I don't want to ignore your feelings or pretend everything is fine.
+            </p>
+            <p class="letter-emphasis">I'm sorry.</p>
+            <p>
+              You mean so much to me, and the last thing I ever want is to be the reason behind your sadness.
+            </p>
+            <p>
+              I know saying sorry doesn't magically fix everything, but I want you to know that your feelings matter to me. I want to understand you, listen to you, and become better where I need to.
+            </p>
+            <p>
+              I'm not here to win an argument. I'm here because I love you, I miss your smile, and I don't want a small or big disagreement to make you forget how special you are to me.
+            </p>
+            <p class="letter-closing">You are important to me. Always. ❤️</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Interactive "Go On, Hit Me" Kitten Section -->
+    <section id="hitme-section" class="section reveal" aria-labelledby="hitme-heading">
+      <div class="container">
+        <div class="hitme-card dashed-card">
+          <p class="eyebrow">still hurt? 🥺</p>
+          <h2 id="hitme-heading" class="section-title handwritten-heading">
+            go on, hit me — i deserve it
+          </h2>
+          <p class="hitme-subtitle">
+            Hit, tap, or shout — whatever you need. I'm here, ready to take it so we can heal together.
+          </p>
+
+          <button
+            class="kitten-frame"
+            id="kitten-frame"
+            type="button"
+            aria-label="Tap the kitten to boop it"
+          >
+            <img
+              id="kitten-img"
+              src=""
+              alt="Cute crying kitten waiting for forgiveness"
+            />
+            <span id="kitten-burst" class="kitten-burst" aria-hidden="true"></span>
+          </button>
+
+          <p class="hits-counter">
+            hits taken: <span id="hits-count">0</span>
+          </p>
+
+          <div class="hit-buttons" role="group" aria-label="Playful hit reactions">
+            <button class="hit-btn" type="button" aria-label="Punch">👊</button>
+            <button class="hit-btn" type="button" aria-label="Fist">✊</button>
+            <button class="hit-btn" type="button" aria-label="Slap">🫳</button>
+            <button class="hit-btn" type="button" aria-label="High five">✋</button>
+            <button class="hit-btn" type="button" aria-label="Anger">💢</button>
+            <button class="hit-btn" type="button" aria-label="Boom">💥</button>
+          </div>
+
+          <p id="hit-feedback" class="hit-feedback" aria-live="polite">
+            Tap any emoji above to let it out 🥺
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Interactive Love Reasons -->
+    <section id="reasons-section" class="section reveal" aria-labelledby="reasons-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">From my heart</p>
+          <h2 id="reasons-heading" class="section-title handwritten-heading">
+            Do You Know Why You're So Special to Me?
+          </h2>
+          <p class="section-hint">Tap each heart to reveal a note</p>
+        </header>
+
+        <div class="heart-cards-grid">
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Your Smile</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "Even my worst days become better when I see you smile."
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Your Presence</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "You make ordinary moments feel extraordinary."
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Your Heart</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "I love the way you care, even about little things."
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Your Cuteness</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "You have no idea how adorable you are."
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Our Memories</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "Every moment with you is something I want to keep forever."
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="heart-card" type="button" aria-pressed="false">
+            <span class="heart-card-inner">
+              <span class="heart-card-face heart-card-front">
+                <span class="heart-badge" aria-hidden="true">♥</span>
+                <span class="heart-card-title">Just You</span>
+                <span class="heart-card-tap">Tap to open</span>
+              </span>
+              <span class="heart-card-face heart-card-back">
+                <span class="heart-card-quote">
+                  "I don't need a perfect person. I just want you."
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Our Little Memory Gallery (6 Scrapbook Polaroids) -->
+    <section id="gallery-section" class="section reveal" aria-labelledby="gallery-heading">
+      <div class="container container--wide">
+        <header class="section-header">
+          <p class="eyebrow">Scrapbook of us</p>
+          <h2 id="gallery-heading" class="section-title handwritten-heading">
+            Our Little Memory Gallery
+          </h2>
+          <p class="section-hint">Tap any Polaroid to zoom in</p>
+        </header>
+
+        <div id="love-gallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: Cute Surprise Interaction ("psst... one more thing") -->
+    <section id="surprise-section" class="section reveal" aria-labelledby="surprise-heading">
+      <div class="container">
+        <div class="surprise-card dashed-card">
+          <p class="eyebrow">A secret note</p>
+          <h2 id="surprise-heading" class="section-title handwritten-heading">
+            psst... one more thing 💌
+          </h2>
+
+          <button
+            id="mini-envelope-btn"
+            class="mini-envelope"
+            type="button"
+            aria-expanded="false"
+            aria-controls="surprise-letter"
+          >
+            <span class="mini-envelope-back"></span>
+            <span class="mini-envelope-flap"></span>
+            <span class="mini-envelope-front"></span>
+            <span class="mini-envelope-seal" aria-hidden="true">💌</span>
+          </button>
+          <p id="mini-envelope-hint" class="section-hint">Tap the envelope to open</p>
+
+          <div id="surprise-letter" class="surprise-letter" hidden>
+            <p>Even when you're angry, you're still my favorite person.</p>
+            <p>
+              I know I make mistakes, and I'm not perfect. But I genuinely want to make things right.
+            </p>
+            <p>
+              I don't want to win arguments. I want us to understand each other.
+            </p>
+            <p>
+              I miss your smile, your random talks, your silly moments, and everything that makes you YOU.
+            </p>
+            <p class="surprise-signoff">I'm sorry, my love. ❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Reasons to Smile -->
+    <section id="smile-section" class="section reveal" aria-labelledby="smile-heading">
+      <div class="container">
+        <div class="smile-card dashed-card">
+          <div class="smile-hearts" aria-hidden="true">
+            <span>♥</span><span>🌸</span><span>♥</span>
+          </div>
+          <p class="eyebrow">A pocket full of warmth</p>
+          <h2 id="smile-heading" class="section-title handwritten-heading">Reasons to Smile</h2>
+
+          <button id="happiness-btn" class="btn btn--primary" type="button">
+            Tap Here for a Little Happiness ❤️
+          </button>
+
+          <p id="happiness-message" class="happiness-message" aria-live="polite">
+            Tap the button above whenever you need a reminder.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Final Interactive Section ("Are we still a team?") -->
+    <section id="team-section" class="section reveal" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="team-card dashed-card">
+          <p class="eyebrow">You &amp; me</p>
+          <h2 id="team-heading" class="section-title handwritten-heading">
+            Are we still a team? 🥺
+          </h2>
+          <div class="team-cat-frame">
+            <img
+              id="team-cat-img"
+              src="images/cat-forgive.jpg"
+              alt="Crying cat pleading for forgiveness"
+            />
+          </div>
+          <p class="question-prompt">Can I try to make you smile again?</p>
+
+          <div class="question-actions">
+            <button id="team-yes-btn" class="btn btn--primary" type="button">
+              YES, I LOVE YOU ❤️
+            </button>
+            <button id="team-no-btn" class="btn btn--outline" type="button">
+              NOT YET, I'M MAD 😤
+            </button>
+          </div>
+
+          <div id="team-response" class="question-response" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Final Love Letter -->
+    <section id="final-section" class="section reveal" aria-labelledby="final-heading">
+      <div class="container">
+        <div class="final-card dashed-card">
+          <div class="glowing-heart" aria-hidden="true">❤️</div>
+          <h2 id="final-heading" class="section-title handwritten-heading">One Last Thing...</h2>
+
+          <div class="final-copy">
+            <p>
+              I don't expect you to stop being angry just because you saw this website.
+            </p>
+            <p>
+              I just wanted to remind you that behind all our silly arguments, misunderstandings, and imperfect moments, there's someone who genuinely loves you.
+            </p>
+            <p>
+              I don't want to just love you on your happy days. I want to understand you on your difficult days too.
+            </p>
+            <p class="final-love">I love you, silly. ❤️</p>
+          </div>
+
+          <footer class="final-footer">
+            Made with love, just for you. ❤️
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-nav--prev" type="button" aria-label="Previous">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav lightbox-nav--next" type="button" aria-label="Next">›</button>
+  </div>
+
+  <!-- Photo Uploader Drawer -->
+  <aside id="photo-drawer" class="photo-drawer" aria-label="Customize gallery photos" hidden>
+    <div class="drawer-header">
+      <h3>Customize Photos</h3>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="drawer-note">
+      Replace the kitten or any of the 6 scrapbook photos with your own pictures.
+    </p>
+    <div id="photo-editor-list" class="photo-editor-list"></div>
+    <button id="export-photos-btn" class="btn btn--primary drawer-export-btn" type="button">
+      Download photos.js (for deploy)
+    </button>
+    <p id="drawer-status" class="drawer-status" aria-live="polite"></p>
+  </aside>
+
+  <script src="photos.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>
